@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>东京影院热_高清流畅直播|热门赛事</title>
+    <meta name="description" content="东京影院热作为领先的直播服务平台，为用户提供高清流畅的观看体验。平台汇聚热门体育赛事、娱乐综艺、游戏电竞等丰富内容，界面简洁易用，支持手机电脑多端同步，满足不同用户观看需求。现在访问91直播，畅享您喜爱的每一个精彩瞬间。">
+    <meta name="keywords" content="东京影院热, 91直播, 高清直播, 体育赛事直播, 娱乐直播, 游戏直播, 在线观看">
+    <style>
+        :root {
+            /* 品牌色系 — 靛蓝×琥珀 */
+            --brand-primary: #6366F1;
+            --brand-primary-rgb: 99, 102, 241;
+            --brand-secondary: #F59E0B;
+            --brand-secondary-rgb: 245, 158, 11;
+            --bg-dark: #0B1020;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.07);
+            --text-main: #E2E8F0;
+            --text-sub: #94A3B8;
+            --text-muted: #64748B;
+            --radius-pill: 70px;
+            --radius-card: 24px;
+            --radius-btn: 14px;
+            --border-light: rgba(255, 255, 255, 0.06);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.25);
+            --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.35);
+            --nav-height: 72px;
+            --font-main: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+        }
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-size: 17px;
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* 粒子背景 */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        /* 淡入动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero,
+        #section-advantage,
+        #section-video,
+        #section-news,
+        #section-faq,
+        #section-comment,
+        footer {
+            animation: fadeInUp 0.8s ease-out both;
+        }
+        /* ===== 固定导航 ===== */
+        .fixed-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(11, 16, 32, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-light);
+            transition: box-shadow 0.3s;
+        }
+        .fixed-nav:hover {
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--brand-primary), #8B5CF6);
+            border-radius: 8px;
+            margin-right: 12px;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-sub);
+            padding: 6px 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--brand-primary);
+            border-bottom-color: var(--brand-primary);
+        }
+        /* ===== 首屏 Banner ===== */
+        .hero {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #0B1020 0%, #181B33 50%, #1E1B3A 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            margin-top: var(--nav-height);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.25), transparent 70%);
+            border-radius: 50%;
+            top: 10%;
+            left: -60px;
+            animation: pulse 6s ease-in-out infinite;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.18), transparent 70%);
+            border-radius: 50%;
+            bottom: 5%;
+            right: 10%;
+            animation: pulse 8s ease-in-out infinite reverse;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .hero-left {
+            flex: 1 1 440px;
+            min-width: 300px;
+        }
+        .hero-right {
+            flex: 1 1 420px;
+            min-width: 320px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: var(--text-main);
+            backdrop-filter: blur(4px);
+            margin-bottom: 20px;
+        }
+        .hero-tag span {
+            font-size: 14px;
+        }
+        .hero-tag .arrow {
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+        .hero-tag:hover .arrow {
+            transform: translateX(4px);
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .hero-sub {
+            font-size: 16px;
+            color: var(--text-sub);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 500px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .hero-tags .pill {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: 13px;
+            color: var(--text-sub);
+            backdrop-filter: blur(4px);
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-main {
+            padding: 12px 28px;
+            border-radius: var(--radius-btn);
+            background: var(--brand-primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+        }
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+            background: #5559E5;
+        }
+        .btn-secondary {
+            padding: 12px 28px;
+            border-radius: var(--radius-btn);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+            backdrop-filter: blur(4px);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        /* 电脑窗口 */
+        .browser-window {
+            background: #0D1220;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .browser-top {
+            height: 36px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .browser-dot.red {
+            background: #FF5F57;
+        }
+        .browser-dot.yellow {
+            background: #FEBC2E;
+        }
+        .browser-dot.green {
+            background: #28C840;
+        }
+        .browser-url {
+            margin-left: 14px;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            padding: 2px 10px;
+            height: 22px;
+            line-height: 18px;
+            flex: 1;
+            max-width: 220px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .browser-body {
+            display: flex;
+            padding: 20px 16px;
+            gap: 16px;
+            height: auto;
+            min-height: 220px;
+        }
+        .browser-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .browser-side-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--brand-primary), #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+        .browser-side-text {
+            font-size: 11px;
+            color: var(--text-sub);
+            text-align: center;
+            line-height: 1.4;
+        }
+        .browser-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .progress-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        .progress-ring svg {
+            width: 120px;
+            height: 120px;
+            transform: rotate(-90deg);
+        }
+        .progress-ring circle.bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 8;
+        }
+        .progress-ring circle.fg {
+            fill: none;
+            stroke: var(--brand-primary);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 78;
+            animation: ringPulse 4s ease-in-out infinite;
+        }
+        @keyframes ringPulse {
+            0%,
+            100% {
+                stroke-dashoffset: 78;
+                opacity: 1;
+            }
+            50% {
+                stroke-dashoffset: 40;
+                opacity: 0.85;
+            }
+        }
+        .ring-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .ring-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .ring-label {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+        .browser-right {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+        }
+        .browser-metric {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            padding: 10px 12px;
+            min-width: 120px;
+            border-left: 3px solid var(--brand-primary);
+        }
+        .browser-metric .label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .browser-metric .value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+        /* ===== 核心优势 ===== */
+        .section {
+            padding: 80px 24px;
+        }
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .section-header p {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        #section-advantage {
+            background: linear-gradient(180deg, #0B1020 0%, #14172D 50%, #0B1020 100%);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-pill);
+            padding: 36px 28px 28px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            cursor: default;
+        }
+        .advantage-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+            font-size: 28px;
+        }
+        .advantage-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .advantage-desc {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.7;
+        }
+        /* ===== 精选视频 ===== */
+        #section-video {
+            background: #0B1020;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .video-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(135deg, #2D2F45, #1A1D33);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .category-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #fff;
+            backdrop-filter: blur(6px);
+        }
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+        .play-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--brand-primary);
+            margin-left: 2px;
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 2px 8px;
+            font-size: 12px;
+            color: #E2E8F0;
+            backdrop-filter: blur(4px);
+        }
+        .video-info {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        .tag-video {
+            background: var(--brand-primary);
+            color: #fff;
+            border-radius: 30px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+            border-radius: 30px;
+            padding: 2px 10px;
+            font-size: 12px;
+        }
+        /* ===== 相关资讯 ===== */
+        #section-news {
+            background: #0D1120;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 158, 11, 0.35);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--brand-secondary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 51px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .news-link {
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: color 0.3s;
+            margin-top: auto;
+        }
+        .news-link:hover {
+            color: var(--brand-primary);
+        }
+        /* ===== FAQ ===== */
+        #section-faq {
+            background: linear-gradient(180deg, #0D1120 0%, #0B1020 100%);
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: box-shadow 0.3s, border-color 0.3s;
+        }
+        .faq-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: var(--shadow-card);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+            gap: 16px;
+        }
+        .faq-question .faq-q-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        .faq-question i {
+            color: var(--brand-primary);
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+        .faq-question h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            line-height: 1.4;
+        }
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-sub);
+            font-size: 18px;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .faq-card.open .faq-toggle {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            padding: 0 24px 20px;
+            display: none;
+            border-top: 1px solid var(--border-light);
+            padding-top: 16px;
+        }
+        .faq-card.open .faq-answer {
+            display: block;
+        }
+        .faq-answer ul {
+            list-style: none;
+            padding: 0;
+        }
+        .faq-answer li {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.8;
+            padding: 4px 0 4px 20px;
+            position: relative;
+        }
+        .faq-answer li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--brand-secondary);
+        }
+        /* ===== 评论留言 ===== */
+        #section-comment {
+            background: #0B1020;
+            padding: 80px 24px;
+        }
+        .section-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--brand-primary);
+            border-radius: 2px;
+            margin: 16px auto 0;
+        }
+        .comment-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 40px;
+            display: flex;
+            gap: 40px;
+        }
+        .comment-left {
+            width: 340px;
+            flex-shrink: 0;
+        }
+        .comment-form-inner {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form-inner input,
+        .comment-form-inner textarea {
+            width: 100%;
+            border: 1px solid var(--border-light);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 15px;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: var(--font-main);
+        }
+        .comment-form-inner input:focus,
+        .comment-form-inner textarea:focus {
+            border-color: var(--brand-primary);
+        }
+        .comment-form-inner textarea {
+            min-height: 120px;
+        }
+        .comment-submit {
+            align-self: flex-start;
+            padding: 10px 20px;
+            border-radius: var(--radius-btn);
+            background: var(--brand-primary);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+        }
+        .comment-right {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--brand-primary) transparent;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: var(--brand-primary);
+            border-radius: 4px;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 16px 18px;
+            transition: background 0.3s;
+        }
+        .comment-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .comment-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-primary), #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comment-nick {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--brand-primary);
+            border-radius: 30px;
+            padding: 2px 10px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .comment-content {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .comment-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .comment-actions span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .comment-actions span:hover {
+            color: var(--brand-primary);
+        }
+        .comment-more {
+            text-align: center;
+            padding: 16px 0 4px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .comment-more i {
+            margin-left: 4px;
+            animation: bounceDown 1.5s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(4px);
+            }
+        }
+        /* ===== 页脚 ===== */
+        footer {
+            border-top: 1px solid var(--border-light);
+            padding: 32px 24px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-inner p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .footer-inner .copyright {
+            margin-bottom: 4px;
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+                gap: 36px;
+            }
+            .hero-right {
+                width: 100%;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrap {
+                flex-direction: column;
+                padding: 24px;
+            }
+            .comment-left {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .fixed-nav {
+                height: 60px;
+            }
+            .nav-inner {
+                padding: 0 16px;
+            }
+            .nav-menu {
+                gap: 12px;
+            }
+            .nav-menu a {
+                font-size: 13px;
+            }
+            .logo-text {
+                font-size: 16px;
+            }
+            .hero {
+                min-height: 560px;
+                height: auto;
+                padding: 80px 16px 40px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero-sub {
+                font-size: 15px;
+            }
+            .section {
+                padding: 48px 16px;
+            }
+            .section-header h2 {
+                font-size: 26px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .comment-wrap {
+                padding: 16px;
+            }
+            .browser-body {
+                flex-direction: column;
+                align-items: center;
+            }
+            .browser-right {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-tags {
+                flex-wrap: wrap;
+            }
+            .btn-main,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+            .nav-menu {
+                gap: 8px;
+            }
+            .nav-menu a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div class="page-wrapper">
+        <!-- ========== 固定导航栏 ========== -->
+        <nav class="fixed-nav">
+            <div class="nav-inner">
+                <a class="nav-logo" href="#top" aria-label="东京影院热首页">
+                    <span class="logo-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <polygon points="10,9 16,12 10,15" fill="#6366F1" stroke="none"/>
+                        </svg>
+                    </span>
+                    <span class="logo-text">91直播</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="#top" class="active">首页</a></li>
+                    <li><a href="#section-video">直播大厅</a></li>
+                    <li><a href="#section-news">赛事中心</a></li>
+                    <li><a href="#section-faq">常见问题</a></li>
+                    <li><a href="#section-comment">留言反馈</a></li>
+                </ul>
+            </div>
+        </nav>
+        <!-- ========== 首屏 Banner ========== -->
+        <section class="hero" id="top">
+            <div class="hero-container">
+                <div class="hero-left">
+                    <div class="hero-tag">
+                        <span>🔥</span>
+                        东京影院热
+                        <span class="arrow">→</span>
+                    </div>
+                    <h1>高清流畅<br>畅享直播新视界</h1>
+                    <p class="hero-sub">
+                        汇集全球热门赛事、精彩娱乐现场、火爆游戏直播，一站式满足您的观看需求。极速加载、高清画质、稳定流畅。
+                    </p>
+                    <div class="hero-tags">
+                        <span class="pill">体育赛事</span>
+                        <span class="pill">娱乐综艺</span>
+                        <span class="pill">游戏电竞</span>
+                        <span class="pill">4K超清</span>
+                    </div>
+                    <div class="hero-btns">
+                        <a href="#section-video" class="btn-main">💬 立即观看</a>
+                        <a href="#section-advantage" class="btn-secondary">了解优势</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="browser-window">
+                        <div class="browser-top">
+                            <span class="browser-dot red"></span>
+                            <span class="browser-dot yellow"></span>
+                            <span class="browser-dot green"></span>
+                            <span class="browser-url">https://www.91直播.com</span>
+                        </div>
+                        <div class="browser-body">
+                            <div class="browser-side">
+                                <div class="browser-side-icon">📺</div>
+                                <span class="browser-side-text">91直播<br>Live</span>
+                            </div>
+                            <div class="browser-center">
+                                <div class="progress-ring">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle class="bg" cx="60" cy="60" r="50"/>
+                                        <circle class="fg" cx="60" cy="60" r="50"/>
+                                    </svg>
+                                    <div class="ring-center">
+                                        <span class="ring-num">68%</span>
+                                        <span class="ring-label">在线率</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="browser-right">
+                                <div class="browser-metric">
+                                    <div class="label">今日观看</div>
+                                    <div class="value">2.3万</div>
+                                </div>
+                                <div class="browser-metric">
+                                    <div class="label">直播中</div>
+                                    <div class="value">36个</div>
+                                </div>
+                                <div class="browser-metric">
+                                    <div class="label">当前在线</div>
+                                    <div class="value">8,219</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========== 核心优势模块 ========== -->
+        <section class="section" id="section-advantage">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>为什么选择东京影院热</h2>
+                    <p>高性能直播基础设施，为每一位用户提供顶级的观看体验</p>
+                </div>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🎥</div>
+                        <h3 class="advantage-title">4K超清画质</h3>
+                        <p class="advantage-desc">支持4K/1080P超清画质，智能匹配网络带宽，呈现纤毫毕现的视觉盛宴。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">⚡</div>
+                        <h3 class="advantage-title">极速秒开</h3>
+                        <p class="advantage-desc">全球CDN智能调度，无论身在何地都能快速接入，无需缓冲即刻开播。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🖥️</div>
+                        <h3 class="advantage-title">多端同步</h3>
+                        <p class="advantage-desc">手机、平板、电脑全端覆盖，观看进度云端同步，精彩不间断。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">💬</div>
+                        <h3 class="advantage-title">弹幕互动</h3>
+                        <p class="advantage-desc">实时弹幕互动，支持彩色弹幕、弹幕红包、弹幕投票，边看边聊更尽兴。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">🤖</div>
+                        <h3 class="advantage-title">智能推荐</h3>
+                        <p class="advantage-desc">AI算法精准分析兴趣偏好，智能推荐专属内容，发现更多精彩直播。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon">⏪</div>
+                        <h3 class="advantage-title">赛事回放</h3>
+                        <p class="advantage-desc">所有赛事自动录制，30天超长回放期限，关键节点一键直达不错过。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========== 精选视频模块 ========== -->
+        <section class="section" id="section-video">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>🔥 <span style="color:var(--brand-primary);">精选视频</span> 热门直播推荐</h2>
+                    <p>今日最热门的直播内容，点击即可在线观看</p>
+                </div>
+                <div class="video-grid">
+                    <!-- 视频卡片 1 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6);">
+                            <span class="category-tag">⚽ 体育</span>
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                            </div>
+                            <span class="video-duration">02:15:30</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">欧冠决赛巅峰对决 皇马3-2利物浦</h3>
+                            <p class="video-desc">2026年欧冠决赛全场回放，皇马补时绝杀利物浦，精彩程度超乎想象。</p>
+                            <div class="video-meta">
+                                <span>▶ 23.5万</span>
+                                <span>👍 1.2万</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">4K</span>
+                                <span class="tag">欧冠</span>
+                                <span class="tag">足球</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 视频卡片 2 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#0F766E,#2DD4BF);">
+                            <span class="category-tag">🎮 电竞</span>
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                            </div>
+                            <span class="video-duration">01:45:22</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">LPL春季总决赛 EDG巅峰翻盘夺冠</h3>
+                            <p class="video-desc">EDG vs RNG决胜局，EDG落后1万经济绝地翻盘，极致团战引爆全场。</p>
+                            <div class="video-meta">
+                                <span>▶ 18.2万</span>
+                                <span>👍 9.3万</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">英雄联盟</span>
+                                <span class="tag">LPL</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 视频卡片 3 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#7C3AED,#C084FC);">
+                            <span class="category-tag">🎤 音乐</span>
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                            </div>
+                            <span class="video-duration">02:30:00</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">周杰伦世界巡回演唱会 2026现场</h3>
+                            <p class="video-desc">周杰伦嘉年华世界巡演首站全程直播，经典歌曲全场大合唱。</p>
+                            <div class="video-meta">
+                                <span>▶ 35.8万</span>
+                                <span>👍 2.8万</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">演唱会</span>
+                                <span class="tag">周杰伦</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 视频卡片 4 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#B45309,#F59E0B);">
+                            <span class="category-tag">⚽ 英超</span>
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                            </div>
+                            <span class="video-duration">01:58:45</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">英超天王山 曼城vs阿森纳焦点战</h3>
+                            <p class="video-desc">曼城主场迎战阿森纳，榜首争夺战硝烟四起，精彩攻防全程高能。</p>
+                            <div class="video-meta">
+                                <span>▶ 16.9万</span>
+                                <span>👍 8.1万</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">英超</span>
+                                <span class="tag">曼城</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 视频卡片 5 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#155E75,#22D3EE);">
+                            <span class="category-tag">🏆 Dota2</span>
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                            </div>
+                            <span class="video-duration">02:20:10</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">Dota2 Ti12胜者组决赛 鏖战五局</h3>
+                            <p class="video-desc">Ti12国际邀请赛胜者组决赛BO5拉满，Carry位绝活救主，神仙打架。</p>
+                            <div class="video-meta">
+                                <span>▶ 12.3万</span>
+                                <span>👍 5.7万</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">Dota2</span>
+                                <span class="tag">Ti12</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 视频卡片 6 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#581C87,#D946EF);">
+                            <span class="category-tag">🎬 综艺</span>
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+                            </div>
+                            <span class="video-duration">01:30:00</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">《星光之路》2026年度总决赛直播</h3>
+                            <p class="video-desc">年度音乐综艺总决赛巅峰之夜，选手高光舞台轮番炸场，导师合作舞台精彩绝伦。</p>
+                            <div class="video-meta">
+                                <span>▶ 42.1万</span>
+                                <span>👍 3.2万</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">综艺</span>
+                                <span class="tag">决赛</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========== 相关资讯模块 ========== -->
+        <section class="section" id="section-news">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>相关资讯</h2>
+                    <p>91直播平台最新动态与行业前沿速递</p>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="news-grid">
+                    <!-- 资讯卡片 1 -->
+                    <div class="news-card">
+                        <div class="news-date">2026-02-15</div>
+                        <h3 class="news-title">91直播重磅上线4K超清频道 重新定义观看体验</h3>
+                        <p class="news-excerpt">此次升级为全链路4K方案，首批覆盖50场顶级赛事，为观众带来影院级视觉享受。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <!-- 资讯卡片 2 -->
+                    <div class="news-card">
+                        <div class="news-date">2026-02-10</div>
+                        <h3 class="news-title">2026体育版权大战：91直播如何突围</h3>
+                        <p class="news-excerpt">面对传统巨头与新兴平台的双重竞争，91直播凭借差异化的版权采买策略与互动产品优势突出重围。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <!-- 资讯卡片 3 -->
+                    <div class="news-card">
+                        <div class="news-date">2026-01-28</div>
+                        <h3 class="news-title">AI赋能直播行业 智能剪辑与个性化推荐成趋势</h3>
+                        <p class="news-excerpt">AI技术正在重塑直播行业的内容生产与分发逻辑，91直播率先接入大模型精剪系统。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <!-- 资讯卡片 4 -->
+                    <div class="news-card">
+                        <div class="news-date">2026-01-20</div>
+                        <h3 class="news-title">91直播全新App发布 界面焕新体验升级</h3>
+                        <p class="news-excerpt">新版App采用更轻盈的设计语言，加载速度提升60%，同时新增画中画与多视角切换功能。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <!-- 资讯卡片 5 -->
+                    <div class="news-card">
+                        <div class="news-date">2026-01-12</div>
+                        <h3 class="news-title">电竞直播用户规模破5亿 行业迎来黄金期</h3>
+                        <p class="news-excerpt">据最新行业报告显示，电竞直播渗透率持续攀升，91直播作为领先平台将加大电竞内容投入。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                    <!-- 资讯卡片 6 -->
+                    <div class="news-card">
+                        <div class="news-date">2026-01-05</div>
+                        <h3 class="news-title">直播行业新规落地 内容审核机制全面升级</h3>
+                        <p class="news-excerpt">91直播积极响应新规要求，构建"AI预审+人工复核"双保险审核体系，为清朗网络空间贡献力量。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========== 常见问题FAQ ========== -->
+        <section class="section" id="section-faq">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>常见问题</h2>
+                    <p>关于东京影院热的详细解答，帮您快速上手</p>
+                </div>
+                <div class="faq-list">
+                    <!-- FAQ 1 -->
+                    <div class="faq-card open">
+                        <div class="faq-question">
+                            <div class="faq-q-left">
+                                <i class="fa fa-signal" aria-hidden="true"></i>
+                                <h3>东京影院热平台提供哪些类型的直播内容？</h3>
+                            </div>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>覆盖体育赛事、娱乐综艺、游戏电竞三大核心内容矩阵</li>
+                                <li>设有音乐演唱会、明星见面会、潮流文化直播专场</li>
+                                <li>主打体育赛事24小时轮播频道，涵盖英超、欧冠、NBA等顶级赛事</li>
+                                <li>垂直领域专业内容直播间，如数码评测、财经讲堂、知识分享</li>
+                                <li>为优质创作者提供UGC内容平台，支持个人开播分享生活</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="faq-card">
+                        <div class="faq-question">
+                            <div class="faq-q-left">
+                                <i class="fa fa-hd" aria-hidden="true"></i>
+                                <h3>91直播的直播画面最高支持什么清晰度？</h3>
+                            </div>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>支持1080P全高清画质，满足绝大多数用户的观看需求</li>
+                                <li>为标准帧率高帧率赛事提供4K超清画质选项，带来极致体验</li>
+                                <li>自适应网络带宽调节，根据所在网络环境智能匹配清晰度</li>
+                                <li>移动端支持蓝光画质，在手机上也能享受剧院级质感</li>
+                                <li>建议网络带宽不低于10Mbps，以获得最佳4K观看体验</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="faq-card">
+                        <div class="faq-question">
+                            <div class="faq-q-left">
+                                <i class="fa fa-reply" aria-hidden="true"></i>
+                                <h3>在91直播观看赛事直播是否支持回放？</h3>
+                            </div>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>所有赛事直播自动全程录制，结束后即时生成回放视频</li>
+                                <li>回放支持关键节点快速定位，如进球、红牌、暂停等事件直接跳转</li>
+                                <li>单场赛事回放有效期长达30天，畅看无压力</li>
+                                <li>支持回放视频下载，离线缓存后随时随地观看</li>
+                                <li>会员用户可享受1080P高码率回放与专属多语言解说音轨</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- FAQ 4 -->
+                    <div class="faq-card">
+                        <div class="faq-question">
+                            <div class="faq-q-left">
+                                <i class="fa fa-tachometer" aria-hidden="true"></i>
+                                <h3>如何解决观看91直播时的画面卡顿问题？</h3>
+                            </div>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>手动切换备用直播线路，避开拥堵节点，快速恢复流畅</li>
+                                <li>关闭正在占用大量带宽的软件，如下载工具、云同步应用等</li>
+                                <li>定期清理浏览器或App的缓存文件，保持播放器状态良好</li>
+                                <li>优先使用有线网络连接，网线传输比无线更稳定可靠</li>
+                                <li>在弱网环境下将画质主动调低至720P，保证直播不中断</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- FAQ 5 -->
+                    <div class="faq-card">
+                        <div class="faq-question">
+                            <div class="faq-q-left">
+                                <i class="fa fa-comments" aria-hidden="true"></i>
+                                <h3>91直播的弹幕互动有什么特色功能？</h3>
+                            </div>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>支持彩色弹幕与自定义弹幕样式，让您脱颖而出吸引主播注意</li>
+                                <li>弹幕红包雨活动，观看直播时随机掉落福利坐等好礼</li>
+                                <li>弹幕投票功能，赛事互动可以参与实时竞猜或选择心里最佳</li>
+                                <li>大型赛事期间开启应援弹幕，与万千观众一起为球队打Call</li>
+                                <li>弹幕关键词屏蔽引擎，有效过滤不良内容与刷屏信息</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- FAQ 6 -->
+                    <div class="faq-card">
+                        <div class="faq-question">
+                            <div class="faq-q-left">
+                                <i class="fa fa-money" aria-hidden="true"></i>
+                                <h3>91直播是否完全免费观看？</h3>
+                            </div>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <ul>
+                                <li>基础直播内容完全免费，涵盖大量热门赛事与日常直播节目</li>
+                                <li>部分独家高价值赛事与VIP内容需开通会员方可观看</li>
+                                <li>会员支持按天、按月、按年灵活订阅，新用户首月特惠</li>
+                                <li>新用户注册即赠送3天免费体验会员，零成本畅享VIP内容</li>
+                                <li>每日签到与任务体系可获取观影券，抵扣特定付费场次</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========== 评论留言模块 ========== -->
+        <section class="section" id="section-comment">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h2>用户留言</h2>
+                    <p>来自91直播用户的真实声音</p>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="comment-wrap">
+                    <!-- 左侧表单 -->
+                    <div class="comment-left">
+                        <div class="comment-form-inner">
+                            <input type="text" placeholder="你的昵称" maxlength="16" aria-label="昵称">
+                            <textarea placeholder="写下你对本站剧集、功能的看法与建议..." rows="6" aria-label="留言内容"></textarea>
+                            <button class="comment-submit">
+                                <span>↑</span> 发布留言
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 右侧评论列表 -->
+                    <div class="comment-right">
+                        <div class="comment-list" id="commentList">
+                            <!-- JS动态渲染 -->
+                        </div>
+                        <div class="comment-more">
+                            向下滑动查看更多留言
+                            <i>↓</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ========== 页脚 ========== -->
+        <footer>
+            <div class="footer-inner">
+                <p class="copyright">© 2026 东京影院热 版权所有</p>
+                <p>本站所有视频与直播内容均来自互联网，仅供学习和体验交流之用，请勿用于商业用途。如需删除，请联系我们。</p>
+            </div>
+        </footer>
+    </div>
+    <!-- Schema.org 结构化数据 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "东京影院热平台提供哪些类型的直播内容？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "覆盖体育赛事、娱乐综艺、游戏电竞三大核心内容矩阵，设有音乐演唱会、明星见面会、潮流文化直播专场，并包括体育赛事24小时轮播频道、垂直领域专业直播间以及UGC内容创作平台。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "91直播的直播画面最高支持什么清晰度？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "支持1080P全高清与4K超清画质选项，自适应网络带宽调节，移动端支持蓝光画质，建议网络带宽不低于10Mbps以获得最佳4K观看体验。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "在91直播观看赛事直播是否支持回放？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "所有赛事直播自动全程录制并即时生成回放，支持关键节点快速定位、30天超长回放有效期，支持离线下载观看，会员可享受高码率回放与多语言解说音轨。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "如何解决观看91直播时的画面卡顿问题？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "手动切换备用直播线路、关闭占用带宽软件、定期清理缓存、优先使用有线网络、在弱网环境下将画质调低至720P，即可有效缓解卡顿。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "91直播的弹幕互动有什么特色功能？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "支持彩色弹幕与自定义样式、弹幕红包雨、弹幕投票、应援弹幕，以及关键词屏蔽引擎，保障弹幕互动有趣且干净。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "91直播是否完全免费观看？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "基础直播内容完全免费，部分独家高价值赛事需会员，新用户注册赠送3天体验会员支持签到获取观影券，会员订阅灵活支持按天按年。"
+                    }
+                }]
+            },
+            {
+                "@type": "VideoObject",
+                "name": "东京影院热 - 精选热门直播",
+                "description": "汇聚欧冠决赛、LPL总决赛、周杰伦演唱会等超热门直播内容，4K超清画质在线观看。",
+                "thumbnailUrl": "https://www.91直播.com/thumb/hero.jpg",
+                "uploadDate": "2026-02-10T08:00:00+08:00",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "91直播"
+                }
+            },
+            {
+                "@type": "Article",
+                "headline": "91直播重磅上线4K超清频道 重新定义观看体验",
+                "description": "91直播推出全链路4K方案，首批覆盖50场顶级赛事，为用户带来影院级视觉享受。",
+                "datePublished": "2026-02-15",
+                "author": {
+                    "@type": "Organization",
+                    "name": "91直播"
+                }
+            }
+        ]
+    }
+    </script>
+    <script>
+        // 粒子背景动画
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const PARTICLE_COUNT = 45;
+            function init() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+                particles = [];
+                for (let i = 0; i < PARTICLE_COUNT; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4,
+                        r: Math.random() * 2 + 1,
+                        a: Math.random() * 0.4 + 0.2
+                    });
+                }
+            }
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                // 连线
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = 'rgba(99,102,241,0.08)';
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                // 粒子
+                for (const p of particles) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(99,102,241,${p.a})`;
+                    ctx.fill();
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                }
+                requestAnimationFrame(draw);
+            }
+            window.addEventListener('resize', init);
+            init();
+            draw();
+        })();
+        // FAQ 手风琴交互
+        (function() {
+            const cards = document.querySelectorAll('.faq-card');
+            cards.forEach(card => {
+                const q = card.querySelector('.faq-question');
+                q.addEventListener('click', function() {
+                    const isOpen = card.classList.contains('open');
+                    cards.forEach(c => c.classList.remove('open'));
+                    if (!isOpen) card.classList.add('open');
+                });
+            });
+        })();
+        // 评论留言数据与渲染
+        (function() {
+            const comments = [
+                { nick: '追风少年', avatar: '🏀', tag: '热议', time: '2026-02-18 21:32', content: '昨晚在91直播看了欧冠决赛4K版，太震撼了！皇马绝杀那一刻弹幕直接爆炸，画质流畅一点卡顿都没有，吹爆！', likes: 872, replies: 45 },
+                { nick: '电竞小猫咪', avatar: '🐱', tag: '热门', time: '2026-02-18 18:05', content: 'LPL总决赛光看99直播不过瘾，又来这里找到了高清回放反复看了三遍，EDG那波团战太帅了！希望91直播能多买点LPL版权。', likes: 645, replies: 32 },
+                { nick: '老张看球', avatar: '⚽', tag: '理智', time: '2026-02-18 14:22', content: '作为十几年的老球迷，91直播的赛事覆盖面是真的广，英超、西甲、亚冠都有。解说也很专业，比某些平台好多了。', likes: 432, replies: 18 },
+                { nick: '奶茶三分糖', avatar: '🧋', tag: '好评', time: '2026-02-18 11:40', content: '周杰伦演唱会直播画质感人！坐在家里也能感受到现场气氛，弹幕大家合唱的样子真的好感动。希望以后多多安排演唱会直播！', likes: 951, replies: 67 },
+                { nick: '数码控阿凯', avatar: '📱', tag: '观点', time: '2026-02-18 09:15', content: '新版91直播App的界面设计很清爽，加载速度也快了很多。不过建议加入夜间模式，晚上看赛事眼睛有点累。', likes: 211, replies: 9 },
+                { nick: '看球不打瞌睡', avatar: '😴', tag: '催更', time: '2026-02-17 23:58', content: '求91直播赶紧买NBA版权！现在篮球赛事太少了，每天就等着英超直播过瘾。不然我要去隔壁平台了！', likes: 189, replies: 24 },
+                { nick: '游戏狂魔', avatar: '🎮', tag: '热门', time: '2026-02-17 20:48', content: 'Dota2 Ti12那场比赛质量真高啊，三路高地被破都能赢，这就是电竞的魅力！91直播的电竞频道比我想象中专业，支持！', likes: 523, replies: 41 },
+                { nick: '小透明', avatar: '👻', tag: '精彩', time: '2026-02-17 17:33', content: '刚在91直播看了一档美食直播，主播做饭太治愈了，画质也很好。第一次来这个平台，感觉挖到宝藏了。', likes: 76, replies: 3 },
+                { nick: '老顽童', avatar: '🧓', tag: '观点', time: '2026-02-17 13:12', content: '用了一周多的91直播，整体很稳定。有一点小建议：回放视频希望能按日期排列更清晰，现在有时找不到上周的赛事。', likes: 58, replies: 10 },
+                { nick: '追剧小达人', avatar: '📺', tag: '热议', time: '2026-02-17 10:02', content: '影视轮播频道太棒了！周末一口气看完了《甄嬛传》剪辑版和《琅琊榜》经典片段，画质很清晰，字幕也准确。', likes: 334, replies: 12 },
+                { nick: '凡尘一梦', avatar: '🌙', tag: '好评', time: '2026-02-16 22:45', content: '家里电视装不了太多应用，直接在平板上打开91直播就能看赛事直播，真的太方便了。画面自适应做得很好！', likes: 148, replies: 5 },
+                { nick: '辣条配可乐', avatar: '🥤', tag: '讨论', time: '2026-02-16 19:30', content: '有没有人和我一样觉得91直播的弹幕环境比那些大平台要干净很多？没有那么多刷屏和引战内容，体验很好。', likes: 412, replies: 27 },
+                { nick: '足球小斌', avatar: '🔟', tag: '催更', time: '2026-02-16 16:18', content: '曼城这场天王山看得我手心出汗，91直播的转播质量很顶。能不能把欧冠的赛后集锦也加进去？想再看看精彩进球。', likes: 96, replies: 6 },
+                { nick: '冰镇西瓜', avatar: '🍉', tag: '理性', time: '2026-02-16 12:05', content: '刚看到有人说卡顿，我自己用的电信宽带感觉还好。如果大家都卡可能是线路问题，试试切换线路会好很多。', likes: 245, replies: 19 },
+                { nick: '夜风轻扰', avatar: '🌬️', tag: '热门', time: '2026-02-15 23:52', content: '刚刚看了一场英超凌晨的焦点战，熬到早上四点半。还好91直播的深夜直播没让人失望，全程高清流畅，值了！', likes: 387, replies: 21 },
+                { nick: '宝藏女孩', avatar: '🌸', tag: '好评', time: '2026-02-15 20:25', content: '发现91直播上有好多宝藏直播主！讲历史的、弹古筝的、还有深夜自习室，内容实在太丰富了。已经成为我每天的快乐源泉。', likes: 567, replies: 34 },
+                { nick: '隔壁老王', avatar: '👨', tag: '热议', time: '2026-02-15 15:40', content: '这次的综艺总决赛直播我早早就守在屏幕前了，小选手实力太强！91直播的互动投票功能也很棒，支持选手送祝福。', likes: 723, replies: 51 },
+                { nick: '宇宙白给王', avatar: '🚀', tag: '讨论', time: '2026-02-15 11:10', content: '说实话，91直播虽然是新平台，但技术上有点东西。我这边移动网络看4K也不卡，比某牙某鱼强多了。', likes: 196, replies: 14 },
+                { nick: '热干面不加面', avatar: '🍜', tag: '精彩', time: '2026-02-14 22:37', content: '第一次用91直播看演唱会，发现竟然有环绕声选项！耳机党表示太感动了，现场感爆棚，路人转粉了！', likes: 812, replies: 46 },
+                { nick: '篮球梦想家', avatar: '🏀', tag: '催更', time: '2026-02-14 18:22', content: '啥时候能上CUBAL大学篮球联赛的直播啊？支持大学生体育赛事也是一种情怀！希望官方看到这条留言。', likes: 143, replies: 8 },
+                { nick: '清晨的阳光', avatar: '🌤️', tag: '好评', time: '2026-02-14 14:55', content: '很惊喜地发现91直播有很多公益性质的直播，比如助农带货和大熊猫在线观察，内容很正能量，给平台点赞！', likes: 453, replies: 9 },
+                { nick: '咖啡不加糖', avatar: '☕', tag: '观点', time: '2026-02-13 21:18', content: '提个小建议：希望评论区的表情包能丰富一些，现在只有默认的几种。另外私信功能什么时候上线呀？', likes: 87, replies: 12 },
+                { nick: '暴躁老哥', avatar: '😤', tag: '热议', time: '2026-02-13 17:45', content: '这平台什么都好，就是会员价格能不能再优惠一点！隔壁平台年卡都打折了，你们还不搞促销活动吗？', likes: 634, replies: 58 },
+                { nick: 'Sakura酱', avatar: '🌸', tag: '热门', time: '2026-02-13 13:28', content: '樱花季限定的日系综艺直播太棒了！字幕翻译很准确，而且画面色彩很舒服，加油91直播！', likes: 291, replies: 15 },
+                { nick: '数据帝', avatar: '📊', tag: '理性', time: '2026-02-12 22:14', content: '作为运营者角度，91直播的推荐算法确实挺精准的。足球、篮球、电竞分得很清楚，不会给我推荐不感兴趣的内容。', likes: 372, replies: 20 },
+                { nick: '渔舟唱晚', avatar: '🎣', tag: '好评', time: '2026-02-12 18:50', content: '意外的钓鱼直播很好看！能学到很多技巧，还能欣赏江边风景。感谢91直播关注这些小众爱好。', likes: 128, replies: 4 },
+                { nick: '大吉大利', avatar: '🍀', tag: '热门', time: '2026-02-12 15:03', content: '春节那几天家里天天开着91直播看春晚回放，全家人围着电视看，氛围感太好了。祝91直播越办越好！', likes: 689, replies: 33 },
+                { nick: '爱琴海', avatar: '🌊', tag: '讨论', time: '2026-02-11 20:35', content: '什么时候能有潜水或者海底世界之类的自然直播？我好想看深海生物啊！希望91直播可以尝试引入这类内容。', likes: 201, replies: 16 },
+                { nick: '小雨点', avatar: '🌧️', tag: '观点', time: '2026-02-11 17:22', content: '虽然我很喜欢91直播，但希望平台能把更多精力放在内容审核上。有些直播间的弹幕还是需要加强管理的。', likes: 165, replies: 22 },
+                { nick: '足球小将', avatar: '⚽', tag: '精彩', time: '2026-02-11 13:08', content: '看英超发现91直播的战术分析镜头很专业，会有虚拟画线还原越位位置，很适合我这种喜欢研究战术的球迷。', likes: 421, replies: 11 },
+                { nick: '午夜电台', avatar: '📻', tag: '热门', time: '2026-02-10 22:55', content: '睡前发现91直播有深夜电台直播，主播声音太温柔了！伴随着雨声的白噪音入睡，比数羊管用多了。', likes: 534, replies: 29 },
+                { nick: '可乐鸡翅', avatar: '🍗', tag: '好评', time: '2026-02-10 19:43', content: '最惊喜的功能是画中画模式！一边看直播一边刷微博，两不误。这个功能真的太符合现代人的需求了。', likes: 288, replies: 13 },
+                { nick: '弹幕指挥官', avatar: '📣', tag: '热议', time: '2026-02-10 15:31', content: '足球比赛的弹幕太欢乐了！进球的时候满屏的"我靠"和"NB"，老球迷都懂的那种默契。这就是看直播的乐趣！', likes: 462, replies: 30 },
+                { nick: '纯爱战士', avatar: '💘', tag: '热门', time: '2026-02-10 11:48', content: '有没有人看昨天那个爱情剧发布会直播？男女主角的互动太甜了，弹幕全是说磕到了。91直播的娱乐内容是有点东西的。', likes: 356, replies: 27 },
+                { nick: '山顶洞人', avatar: '⛰️', tag: '观点', time: '2026-02-09 20:19', content: '在乡下老家用4G网络看91直播，虽然偶尔会有一点卡，但总体能接受。希望以后能优化一下低带宽下的播放表现。', likes: 83, replies: 9 },
+                { nick: '灯等灯等灯', avatar: '💡', tag: '好评', time: '2026-02-09 16:22', content: '91直播的开屏广告比其他平台少太多了！有些平台打开就要等5秒广告，这里几乎秒进，体验好又清爽。', likes: 512, replies: 18 },
+                { nick: '月亮不睡我不睡', avatar: '🌙', tag: '催更', time: '2026-02-09 14:02', content: '熬夜看完英超天王山，早上还得爬起来上班。就盼着回放出来二刷，91直播的回放速度真的很快，赛后几分钟就上线了！', likes: 219, replies: 10 },
+                { nick: '一碗小面', avatar: '🍜', tag: '讨论', time: '2026-02-08 23:15', content: '对比了几家直播平台，91直播的声画同步做得最好。有些平台唇形和声音对不上很出戏，这里完全没问题。', likes: 298, replies: 16 },
+                { nick: '吃鸡不吐骨头', avatar: '🐔', tag: '热门', time: '2026-02-08 20:33', content: '希望91直播能多开一些福利直播间，昨天那个游戏主播抽了价值5万的皮肤，手气好到爆炸！', likes: 344, replies: 12 },
+                { nick: '懒羊羊本羊', avatar: '🐑', tag: '好评', time: '2026-02-08 16:45', content: '家里网络不太好,本来担心直播看不了。后来发现91直播的线路切换很有效，换到备用线路之后就顺畅多了。', likes: 176, replies: 7 },
+                { nick: '大话西游', avatar: '🎬', tag: '精彩', time: '2026-02-07 21:55', content: '在91直播影视频道重温了周星驰的经典电影，画质修复得很棒，弹幕的经典台词也是满满回忆杀。', likes: 421, replies: 24 },
+                { nick: '野生熊猫君', avatar: '🐼', tag: '热门', time: '2026-02-07 18:30', content: '虽然你们是个直播平台，但综艺衍生节目做得也太好了吧！《星光之路》的幕后花絮比正片还好看。', likes: 289, replies: 17 },
+                { nick: '开水泡枸杞', avatar: '🍵', tag: '理性', time: '2026-02-07 14:11', content: '作为中年用户，91直播的操作还算友好，没有花里胡哨的东西。希望后台客服能更快响应问题，上次等了一个多小时。', likes: 94, replies: 13 },
+                { nick: '节奏大师', avatar: '🎵', tag: '讨论', time: '2026-02-06 22:40', content: 'LOL全球总决赛的时候，91直播的观赛氛围绝了，弹幕和礼物满天飞。线上观赛的热闹程度一点不输现场！', likes: 388, replies: 21 },
+                { nick: '好奇宝宝', avatar: '🌍', tag: '观点', time: '2026-02-06 19:27', content: '问一下大家：91直播的Web端和App端画质是不是有区别？我感觉同样的网络下App更清晰一些。有没有懂哥解答？', likes: 132, replies: 25 },
+                { nick: '资深吃瓜群众', avatar: '🍉', tag: '热议', time: '2026-02-06 15:52', content: '昨天那个明星直播事故太好笑了哈哈哈，还好91直播的镜头切得快。在线吃瓜真的快乐！', likes: 678, replies: 53 },
+                { nick: '清风徐来', avatar: '🌿', tag: '好评', time: '2026-02-05 23:18', content: '感谢91直播的赛事日历功能，自动提醒我下周有哪些焦点比赛，再也不会错过重要场次了！', likes: 256, replies: 8 },
+                { nick: '键盘车神', avatar: '🏎️', tag: '热门', time: '2026-02-05 18:44', content: 'F1新赛季91直播会买版权吗？想看汉密尔顿冲第八冠！希望平台能看到赛车迷的呼声！', likes: 623, replies: 37 },
+            ];
+            // 按时间降序排序
+            comments.sort((a, b) => new Date(b.time) - new Date(a.time));
+            const listEl = document.getElementById('commentList');
+            if (listEl) {
+                comments.forEach((c) => {
+                    const item = document.createElement('div');
+                    item.className = 'comment-item';
+                    item.innerHTML = `
+                        <div class="comment-head">
+                            <div class="comment-user">
+                                <div class="comment-avatar">${c.avatar}</div>
+                                <span class="comment-nick">${c.nick}</span>
+                            </div>
+                            <span class="comment-time">${c.time}</span>
+                        </div>
+                        <div class="comment-tag">◉ ${c.tag}</div>
+                        <p class="comment-content">${c.content}</p>
+                        <div class="comment-footer">
+                            <span class="comment-reply">回复</span>
+                            <div class="comment-actions">
+                                <span>👍 ${c.likes}</span>
+                                <span>💬 ${c.replies}</span>
+                            </div>
+                        </div>
+                    `;
+                    listEl.appendChild(item);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
